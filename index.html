@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Message to the World</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f7f7f7;
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+    input {
+      padding: 10px;
+      width: 300px;
+      border-radius: 8px;
+    }
+    button {
+      padding: 10px 20px;
+      margin-left: 10px;
+      border: none;
+      background-color: black;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #response {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+    footer {
+      position: absolute;
+      bottom: 10px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <h1>What does this mean to you?</h1>
+  <input id="input" placeholder="Type something..." />
+  <button onclick="submit()">Submit</button>
+  <div id="response"></div>
+  <footer>Made by Chanuka</footer>
+
+  <script>
+    function submit() {
+      const val = document.getElementById('input').value.trim();
+      const out = document.getElementById('response');
+      if (val === '') {
+        out.textContent = 'Please enter something.';
+      } else {
+        out.textContent = `You said: "${val}"`;
+      }
+    }
+  </script>
+</body>
+</html>
